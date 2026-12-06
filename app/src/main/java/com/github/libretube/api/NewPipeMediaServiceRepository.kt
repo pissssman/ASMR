@@ -39,9 +39,7 @@ import org.schabi.newpipe.extractor.channel.ChannelInfoItem
 import org.schabi.newpipe.extractor.channel.tabs.ChannelTabInfo
 import org.schabi.newpipe.extractor.comments.CommentsInfo
 import org.schabi.newpipe.extractor.comments.CommentsInfoItem
-import org.schabi.newpipe.extractor.kiosk.KioskInfo
 import org.schabi.newpipe.extractor.linkhandler.ListLinkHandler
-import org.schabi.newpipe.extractor.localization.ContentCountry
 import org.schabi.newpipe.extractor.playlist.PlaylistInfo
 import org.schabi.newpipe.extractor.playlist.PlaylistInfoItem
 import org.schabi.newpipe.extractor.search.SearchInfo
@@ -271,16 +269,11 @@ class NewPipeMediaServiceRepository : MediaServiceRepository {
     override fun getTrendingCategories(): List<TrendingCategory> =
         trendingCategories.keys.toList()
 
+    // ASMR: Home and Trends show popular ASMR videos instead of general YouTube trending.
     override suspend fun getTrending(region: String, category: TrendingCategory): List<StreamItem> {
-        val kioskList = NewPipeExtractorInstance.extractor.kioskList
-        kioskList.forceContentCountry(ContentCountry(region))
-
-        val kioskId = trendingCategories[category]
-        val extractor = kioskList.getExtractorById(kioskId, null)
-        extractor.fetchPage()
-
-        val info = KioskInfo.getInfo(extractor)
-        return info.relatedItems.filterIsInstance<StreamInfoItem>().map { it.toStreamItem() }
+        return getSearchResults("ASMR", "videos").items
+            .map { it.toStreamItem() }
+            .filter { !it.isShort && !it.isLive && (it.duration ?: 0) >= 60 }
     }
 
     override suspend fun getStreams(videoId: String): Streams = withContext(Dispatchers.IO) {

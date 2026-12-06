@@ -124,7 +124,9 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         }
 
         val trendingCategories = MediaServiceRepository.instance.getTrendingCategories()
-        binding.trendingCategory.isVisible = trendingCategories.size > 1
+        // ASMR: the ASMR feed has no categories or regions
+        binding.trendingCategory.isVisible = false
+        binding.trendingRegion.isVisible = false
         binding.trendingCategory.setOnClickListener {
             val currentTrendingCategoryPref = PreferenceHelper.getString(
                 PreferenceKeys.TRENDING_CATEGORY,

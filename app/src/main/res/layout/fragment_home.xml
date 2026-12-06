@@ -89,7 +89,7 @@
                     <TextView
                         style="@style/HomeCategoryTitle"
                         android:background="@null"
-                        android:text="@string/trending"
+                        android:text="@string/popular_asmr"
                         app:drawableEndCompat="@drawable/ic_arrow_right" />
 
                     <View
