@@ -24,6 +24,7 @@ fun MediaItem.Builder.setMetadata(streams: Streams, videoId: String) = apply {
     val extras = bundleOf(
         MediaMetadataCompat.METADATA_KEY_TITLE to streams.title,
         MediaMetadataCompat.METADATA_KEY_ARTIST to streams.uploader,
+        MediaMetadataCompat.METADATA_KEY_ART_URI to streams.thumbnailUrl,
         IntentData.videoId to videoId,
         // JSON-encode as work-around for https://github.com/androidx/media/issues/564
         IntentData.streams to JsonHelper.json.encodeToString(clearedStreams),
@@ -37,7 +38,7 @@ fun MediaItem.Builder.setMetadata(streams: Streams, videoId: String) = apply {
             .setTitle(if (coverTitle) JOKE_NOW_PLAYING_TITLE else streams.title)
             .setArtist(if (coverTitle) null else streams.uploader)
             .setDurationMs(streams.duration.times(1000))
-            .setArtworkUri(streams.thumbnailUrl.toUri())
+            .setArtworkUri(if (coverTitle) null else streams.thumbnailUrl.toUri())
             .setComposer(streams.uploaderUrl.orEmpty().toID())
             .setExtras(extras)
             // send a unique timestamp to notify that the metadata changed, even if playing the same video twice

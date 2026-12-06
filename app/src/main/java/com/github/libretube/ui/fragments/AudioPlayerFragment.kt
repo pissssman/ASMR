@@ -1,6 +1,7 @@
 package com.github.libretube.ui.fragments
 
 import android.support.v4.media.MediaMetadataCompat
+import androidx.core.net.toUri
 import android.annotation.SuppressLint
 import android.graphics.Color
 import android.net.Uri
@@ -362,7 +363,8 @@ class AudioPlayerFragment : Fragment(R.layout.fragment_audio_player), AudioPlaye
             NavigationHelper.navigateChannel(requireContext(), uploaderId)
         }
 
-        metadata.artworkUri?.let { updateThumbnailAsync(it) }
+        (metadata.extras?.getString(MediaMetadataCompat.METADATA_KEY_ART_URI)?.toUri()
+            ?: metadata.artworkUri)?.let { updateThumbnailAsync(it) }
 
         initializeSeekBar()
     }

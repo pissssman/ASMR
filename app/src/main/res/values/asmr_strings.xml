@@ -10,5 +10,5 @@
     <string name="compact_video_list">Compact video list</string>
     <string name="compact_video_list_summary">Small thumbnails with bigger titles, so more videos fit on screen</string>
     <string name="joke_now_playing">Joke now-playing title</string>
-    <string name="joke_now_playing_summary">Lock screen, notification and Android Auto say \"Madi I\'m not listening to ASMR\"</string>
+    <string name="joke_now_playing_summary">Lock screen, notification and Android Auto say \"Madi I\'m not listening to ASMR\", with no channel or thumbnail</string>
 </resources>
