@@ -38,11 +38,25 @@
             app:title="@string/show_search_suggestions" />
 
         <SwitchPreferenceCompat
-            android:defaultValue="true"
+            android:defaultValue="false"
             android:icon="@drawable/ic_list"
             app:key="related_streams_toggle"
             app:summary="@string/related_streams_summary"
             app:title="@string/related_streams" />
+
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:icon="@drawable/ic_list"
+            app:key="hide_comments"
+            app:summary="@string/hide_comments_summary"
+            app:title="@string/hide_comments" />
+
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:icon="@drawable/ic_list"
+            app:key="hide_shorts"
+            app:summary="@string/hide_shorts_summary"
+            app:title="@string/hide_shorts" />
 
     </PreferenceCategory>
 

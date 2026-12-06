@@ -24,6 +24,7 @@ import com.github.libretube.extensions.toastFromMainDispatcher
 import com.github.libretube.helpers.ClipboardHelper
 import com.github.libretube.helpers.ImageHelper
 import com.github.libretube.helpers.NavigationHelper
+import com.github.libretube.helpers.PlayerHelper
 import com.github.libretube.obj.ChannelIdentifier
 import com.github.libretube.ui.extensions.setupSubscriptionButton
 import com.github.libretube.ui.models.ChannelViewModel
@@ -188,7 +189,10 @@ class ChannelFragment : Fragment(R.layout.fragment_channel) {
             )
         }
 
-        val tabList = channel.tabs.filter { it.data.isNotEmpty() }.map {
+        val tabList = channel.tabs.filter { it.data.isNotEmpty() }
+            // ASMR fork: drop the Shorts tab when Shorts are hidden
+            .filterNot { it.name == "shorts" && PlayerHelper.hideShorts }
+            .map {
             val tabName = tabNamesMap[it.name]?.let { getString(it) }
                 ?: it.name.replaceFirstChar(Char::titlecase)
             ChannelTab(tabName, it.data)

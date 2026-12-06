@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings added by the ASMR fork. Kept in their own file to avoid conflicts with upstream. -->
+<resources>
+    <string name="hide_comments">Hide comments</string>
+    <string name="hide_comments_summary">Remove the comments button from the video page</string>
+    <string name="hide_shorts">Hide Shorts</string>
+    <string name="hide_shorts_summary">Leave Shorts out of your feed, search results and channel pages</string>
+</resources>

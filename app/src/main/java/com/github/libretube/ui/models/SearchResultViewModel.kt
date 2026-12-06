@@ -8,6 +8,8 @@ import androidx.lifecycle.viewModelScope
 import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import androidx.paging.cachedIn
+import androidx.paging.filter
+import com.github.libretube.helpers.PlayerHelper
 import com.github.libretube.ui.dialogs.ShareDialog
 import com.github.libretube.ui.fragments.SearchResultFragmentArgs
 import com.github.libretube.ui.models.sources.SearchPagingSource
@@ -15,6 +17,7 @@ import com.github.libretube.util.TextUtils
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.map
 
 class SearchResultViewModel(savedStateHandle: SavedStateHandle) : ViewModel() {
     private val args = SearchResultFragmentArgs.fromSavedStateHandle(savedStateHandle)
@@ -39,6 +42,10 @@ class SearchResultViewModel(savedStateHandle: SavedStateHandle) : ViewModel() {
             }
         ).flow
     }
+        // ASMR fork: leave Shorts out of search results when Shorts are hidden
+        .map { pagingData ->
+            pagingData.filter { item -> !(PlayerHelper.hideShorts && item.isShort == true) }
+        }
         .cachedIn(viewModelScope)
 
     fun setFilter(filter: String) {

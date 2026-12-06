@@ -167,6 +167,19 @@ object PlayerHelper {
     val relatedStreamsEnabled: Boolean
         get() = PreferenceHelper.getBoolean(
             PreferenceKeys.RELATED_STREAMS,
+            // ASMR fork: recommendations are off by default
+            false
+        )
+
+    val hideComments: Boolean
+        get() = PreferenceHelper.getBoolean(
+            PreferenceKeys.HIDE_COMMENTS,
+            true
+        )
+
+    val hideShorts: Boolean
+        get() = PreferenceHelper.getBoolean(
+            PreferenceKeys.HIDE_SHORTS,
             true
         )
 

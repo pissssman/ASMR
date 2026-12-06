@@ -1,5 +1,6 @@
 package com.github.libretube.enums
 
+import com.github.libretube.constants.PreferenceKeys.HIDE_SHORTS
 import com.github.libretube.constants.PreferenceKeys.SELECTED_FEED_FILTERS
 import com.github.libretube.helpers.PreferenceHelper
 
@@ -9,7 +10,9 @@ enum class ContentFilter {
     LIVESTREAMS;
 
     var isEnabled
-        get() = name in enabledFiltersSet
+        // ASMR fork: the "Hide Shorts" setting overrides the feed's Shorts filter
+        get() = name in enabledFiltersSet &&
+            !(this == SHORTS && PreferenceHelper.getBoolean(HIDE_SHORTS, true))
         set(enabled) {
             val newFilters = enabledFiltersSet
                 .apply { if (enabled) add(name) else remove(name) }

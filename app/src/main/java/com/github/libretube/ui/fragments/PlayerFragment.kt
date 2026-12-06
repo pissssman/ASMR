@@ -712,6 +712,9 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
                 bundle.getString(IntentData.url)?.let { handleLink(it) }
             }
 
+        // ASMR fork: comments are hidden unless turned back on in settings
+        binding.commentsToggle.isGone = PlayerHelper.hideComments
+
         binding.commentsToggle.setOnClickListener {
             if (!this::streams.isInitialized) return@setOnClickListener
             // set the max height to not cover the currently playing video
