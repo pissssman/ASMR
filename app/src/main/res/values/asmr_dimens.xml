@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dimensions added by the ASMR fork -->
+<resources>
+    <!-- width of the small thumbnail in the compact video list -->
+    <dimen name="asmr_compact_thumbnail_width">128dp</dimen>
+</resources>

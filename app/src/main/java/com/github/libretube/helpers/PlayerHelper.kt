@@ -177,6 +177,12 @@ object PlayerHelper {
             true
         )
 
+    val compactVideoList: Boolean
+        get() = PreferenceHelper.getBoolean(
+            PreferenceKeys.COMPACT_VIDEO_LIST,
+            true
+        )
+
     val hideShorts: Boolean
         get() = PreferenceHelper.getBoolean(
             PreferenceKeys.HIDE_SHORTS,

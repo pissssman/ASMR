@@ -7,4 +7,6 @@
     <string name="hide_shorts_summary">Leave Shorts out of your feed, search results and channel pages</string>
     <string name="sleep_timer_finishing_video">Finishing this video: %1$s</string>
     <string name="sleep_timer_hint">When time is up, the current video finishes, then fades out.</string>
+    <string name="compact_video_list">Compact video list</string>
+    <string name="compact_video_list_summary">Small thumbnails with bigger titles, so more videos fit on screen</string>
 </resources>

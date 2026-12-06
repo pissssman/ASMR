@@ -8,6 +8,7 @@ import androidx.core.view.isGone
 import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
 import androidx.recyclerview.widget.ListAdapter
+import com.github.libretube.R
 import com.github.libretube.api.SponsorBlockLabelHelper
 import com.github.libretube.api.obj.StreamItem
 import com.github.libretube.constants.IntentData
@@ -55,6 +56,14 @@ class VideoCardsAdapter(private val columnWidthDp: Float? = null) :
         return when {
             viewType == CAUGHT_UP_TYPE -> VideoCardsViewHolder(
                 AllCaughtUpRowBinding.inflate(layoutInflater, parent, false)
+            )
+
+            // ASMR fork: compact rows (small thumbnail, big title) for full-width lists,
+            // fixed-width carousels keep the regular cards
+            columnWidthDp == null && PlayerHelper.compactVideoList -> VideoCardsViewHolder(
+                TrendingRowBinding.bind(
+                    layoutInflater.inflate(R.layout.trending_row_compact, parent, false)
+                )
             )
 
             else -> VideoCardsViewHolder(

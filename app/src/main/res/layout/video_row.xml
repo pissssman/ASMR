@@ -9,7 +9,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        app:layout_constraintGuide_percent=".45" />
+        app:layout_constraintGuide_percent=".34" /> <!-- ASMR fork: smaller thumbnails (upstream .45) -->
 
     <androidx.cardview.widget.CardView
         android:id="@+id/thumbnail_card"
@@ -105,8 +105,9 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
         android:ellipsize="end"
-        android:maxLines="2"
+        android:maxLines="3"
         android:textAlignment="viewStart"
+        android:textStyle="bold"
         app:layout_constraintEnd_toStartOf="@id/download_badge"
         app:layout_constraintStart_toEndOf="@id/thumbnail_card"
         app:layout_constraintTop_toTopOf="parent" />
