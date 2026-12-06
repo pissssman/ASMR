@@ -1,5 +1,7 @@
 package com.github.libretube.ui.fragments
 
+import androidx.recyclerview.widget.GridLayoutManager
+import com.github.libretube.helpers.PlayerHelper
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
@@ -62,6 +64,10 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         playlistsSnapHelper.attachToRecyclerView(binding.playlistsRV)
 
         binding.trendingRV.adapter = trendingAdapter
+        // ASMR fork: compact rows need the full width, so use one column instead of two
+        if (PlayerHelper.compactVideoList) {
+            (binding.trendingRV.layoutManager as? GridLayoutManager)?.spanCount = 1
+        }
         binding.featuredRV.adapter = feedAdapter
         binding.bookmarksRV.adapter = bookmarkAdapter
         binding.playlistsRV.adapter = playlistAdapter
