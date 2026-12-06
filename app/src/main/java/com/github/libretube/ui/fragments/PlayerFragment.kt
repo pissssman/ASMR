@@ -1406,7 +1406,9 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
     }
 
     fun onUserLeaveHint() {
-        if (shouldStartPiP()) {
+        // ASMR fork: leaving the app keeps playing in the background instead of opening PiP.
+        // PiP still opens from the player's PiP button.
+        if (ASMR_AUTO_PIP && shouldStartPiP()) {
             PictureInPictureCompat.enterPictureInPictureMode(requireActivity(), pipParams)
         }
     }
@@ -1422,7 +1424,7 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
                         isPlaying
                     )
                 )
-                .setAutoEnterEnabled(isPlaying)
+                .setAutoEnterEnabled(ASMR_AUTO_PIP && isPlaying)
                 .apply {
                     if (isPlaying) {
                         setAspectRatio(playerController.videoSize)
@@ -1437,6 +1439,8 @@ class PlayerFragment : Fragment(R.layout.fragment_player), CustomPlayerCallback 
     private fun isPipAvailable() =
         PictureInPictureCompat.isPictureInPictureAvailable(requireContext())
                 && PictureInPictureCompat.isPictureInPictureEnabled(requireContext())
+
+    private val ASMR_AUTO_PIP = false
 
     private fun shouldStartPiP(): Boolean {
         return isPipAvailable() && ::playerController.isInitialized && playerController.isPlaying
