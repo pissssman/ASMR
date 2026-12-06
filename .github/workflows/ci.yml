@@ -52,7 +52,10 @@ jobs:
         uses: actions/upload-artifact@v6
         with:
           name: app
-          path: app/build/outputs/apk/debug/app-debug-signed.apk
+          # ASMR fork: there are no signing secrets in this fork, so upload the debug-signed APKs too
+          path: |
+            app/build/outputs/apk/debug/app-debug-signed.apk
+            app/build/outputs/apk/debug/*.apk
 
   release-nightly:
     if: github.ref_name == 'master'
