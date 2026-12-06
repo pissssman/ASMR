@@ -51,13 +51,15 @@ android {
     }
 
     signingConfigs {
-        // ASMR fork: a fixed key for personal builds, so every CI build installs over the last
-        // one and keeps the same SHA-1 for the Google sign-in client
-        create("asmr") {
-            storeFile = rootProject.file("signing/asmr-debug.jks")
-            storePassword = "asmrdebug"
-            keyAlias = "asmr"
-            keyPassword = "asmrdebug"
+        // ASMR fork: optional fixed key for personal builds (kept out of git), so builds
+        // install over each other. Without it, the default debug key is used.
+        if (rootProject.file("signing/asmr-debug.jks").exists()) {
+            create("asmr") {
+                storeFile = rootProject.file("signing/asmr-debug.jks")
+                storePassword = "asmrdebug"
+                keyAlias = "asmr"
+                keyPassword = "asmrdebug"
+            }
         }
         if (keystoreFileExists) {
             create("release") {
@@ -83,7 +85,7 @@ android {
         getByName("debug") {
             isDebuggable = true
             // ASMR fork: debug builds are the daily app, so no ".debug" suffix
-            signingConfig = signingConfigs.getByName("asmr")
+            signingConfigs.findByName("asmr")?.let { signingConfig = it }
             resValue("string", "app_name", "ASMR")
         }
     }
