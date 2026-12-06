@@ -38,6 +38,14 @@
                     android:text="@string/sleep_timer"
                     android:textSize="27sp" />
 
+                <!-- ASMR fork: explain the finish-the-video behaviour -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="10dp"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/sleep_timer_hint" />
+
                 <com.google.android.material.divider.MaterialDivider
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content" />

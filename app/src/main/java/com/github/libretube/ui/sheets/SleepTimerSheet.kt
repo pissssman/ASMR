@@ -90,7 +90,13 @@ class SleepTimerSheet : ExpandedBottomSheet(R.layout.sleep_timer_sheet) {
 
         if (!isTimerRunning) return
 
-        binding.timeLeft.text = DateUtils.formatElapsedTime(SleepTimer.timeLeftMillis / 1000)
+        val timeLeft = DateUtils.formatElapsedTime(SleepTimer.timeLeftMillis / 1000)
+        // ASMR fork: say when the timer is waiting for the current video to end
+        binding.timeLeft.text = if (SleepTimer.isFinishingVideo) {
+            getString(R.string.sleep_timer_finishing_video, timeLeft)
+        } else {
+            timeLeft
+        }
 
         handler.postDelayed(1000) {
             updateTimeLeftText()
