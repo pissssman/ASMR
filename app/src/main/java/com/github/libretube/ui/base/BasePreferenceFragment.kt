@@ -12,6 +12,7 @@ import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import com.github.libretube.R
 import com.github.libretube.databinding.DialogTextPreferenceBinding
+import com.github.libretube.helpers.AsmrSettings
 import com.github.libretube.ui.extensions.onSystemInsets
 import com.github.libretube.ui.preferences.EditNumberPreference
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -28,6 +29,8 @@ abstract class BasePreferenceFragment : PreferenceFragmentCompat() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        // ASMR fork: hide settings that are locked to a fixed value
+        preferenceScreen?.let { AsmrSettings.hidePreferences(it) }
         // add bottom padding to the list, to ensure that the last item is not overlapped by the system bars
         listView.onSystemInsets { v, systemInsets ->
             v.updatePadding(bottom = v.paddingBottom + systemInsets.bottom)
