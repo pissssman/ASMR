@@ -45,6 +45,7 @@ object PreferenceKeys {
     const val RELATED_STREAMS = "related_streams_toggle"
     const val HIDE_COMMENTS = "hide_comments"
     const val HIDE_SHORTS = "hide_shorts"
+    const val JOKE_NOW_PLAYING = "joke_now_playing"
     const val COMPACT_VIDEO_LIST = "compact_video_list"
     const val PLAYBACK_SPEED = "playback_speed"
     const val FULLSCREEN_ORIENTATION = "fullscreen_orientation"

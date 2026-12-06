@@ -58,6 +58,13 @@
             app:summary="@string/hide_shorts_summary"
             app:title="@string/hide_shorts" />
 
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:icon="@drawable/ic_headphones"
+            app:key="joke_now_playing"
+            app:summary="@string/joke_now_playing_summary"
+            app:title="@string/joke_now_playing" />
+
     </PreferenceCategory>
 
     <PreferenceCategory app:title="@string/downloads">

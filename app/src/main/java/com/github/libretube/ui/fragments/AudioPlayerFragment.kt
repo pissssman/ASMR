@@ -1,5 +1,6 @@
 package com.github.libretube.ui.fragments
 
+import android.support.v4.media.MediaMetadataCompat
 import android.annotation.SuppressLint
 import android.graphics.Color
 import android.net.Uri
@@ -349,10 +350,13 @@ class AudioPlayerFragment : Fragment(R.layout.fragment_audio_player), AudioPlaye
     private fun updateStreamInfo(metadata: MediaMetadata) {
         val binding = _binding ?: return
 
-        binding.title.text = metadata.title
-        binding.miniPlayerTitle.text = metadata.title
+        // ASMR fork: show the real title and channel in the app, even when the joke title is on
+        val title = metadata.extras?.getString(MediaMetadataCompat.METADATA_KEY_TITLE) ?: metadata.title
+        binding.title.text = title
+        binding.miniPlayerTitle.text = title
 
-        binding.uploader.text = metadata.artist
+        binding.uploader.text =
+            metadata.extras?.getString(MediaMetadataCompat.METADATA_KEY_ARTIST) ?: metadata.artist
         binding.uploader.setOnClickListener {
             val uploaderId = metadata.composer?.toString() ?: return@setOnClickListener
             NavigationHelper.navigateChannel(requireContext(), uploaderId)
