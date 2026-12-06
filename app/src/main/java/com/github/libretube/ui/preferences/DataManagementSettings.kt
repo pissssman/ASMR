@@ -10,6 +10,7 @@ import androidx.preference.ListPreference
 import androidx.preference.Preference
 import com.github.libretube.R
 import com.github.libretube.api.RetrofitInstance
+import com.github.libretube.asmr.YouTubeAccountSection
 import com.github.libretube.constants.IntentData
 import com.github.libretube.constants.PreferenceKeys
 import com.github.libretube.db.DatabaseHolder.Database
@@ -28,8 +29,12 @@ import kotlinx.coroutines.launch
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 
 class DataManagementSettings : BasePreferenceFragment() {
+    // ASMR fork: YouTube account sync
+    private val youTubeAccountSection = YouTubeAccountSection(this)
+
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         setPreferencesFromResource(R.xml.account_settings, rootKey)
+        youTubeAccountSection.addTo(preferenceScreen)
 
         val authInstance = findPreference<ListPreference>(PreferenceKeys.AUTH_INSTANCE)!!
 

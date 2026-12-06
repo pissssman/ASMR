@@ -1,9 +1,10 @@
-package com.github.libretube.helpers
+package com.github.libretube.asmr
 
 import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceGroup
 import com.github.libretube.constants.PreferenceKeys
+import com.github.libretube.helpers.PreferenceHelper
 
 /**
  * ASMR fork: keeps the settings menu short.
@@ -78,6 +79,13 @@ object AsmrSettings {
         "dearrow",
         "dearrow_contribute_key",
         "sb_enable_custom_colors",
+        // Piped / LibreTube sync accounts (replaced by YouTube account sync)
+        "sync_server",
+        "selectAuthInstance",
+        "libretube_sync_server_url",
+        "login_register",
+        "logout",
+        "delete_account",
     )
 
     /** SponsorBlock's per-segment options and colors all end with these. */
