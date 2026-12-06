@@ -9,30 +9,4 @@
     <string name="sleep_timer_hint">When time is up, the current video finishes, then fades out.</string>
     <string name="compact_video_list">Compact video list</string>
     <string name="compact_video_list_summary">Small thumbnails with bigger titles, so more videos fit on screen</string>
-    <!-- YouTube account sync -->
-    <string name="youtube_account">YouTube account</string>
-    <string name="youtube_sign_in">Sign in with Google</string>
-    <string name="youtube_sign_in_summary">Keep your subscriptions in sync with your YouTube account, both ways</string>
-    <string name="youtube_signed_in">Syncing with YouTube</string>
-    <string name="youtube_never_synced">Not synced yet</string>
-    <string name="youtube_last_synced">Last synced %1$s</string>
-    <string name="youtube_sign_in_failed">Couldn\'t sign in: %1$s</string>
-    <string name="youtube_sign_in_again">Your Google sign-in needs renewing. Tap Sign in with Google.</string>
-    <string name="youtube_sync_now">Sync now</string>
-    <string name="youtube_syncing">Syncing subscriptions…</string>
-    <string name="youtube_sync_failed">Sync failed: %1$s</string>
-    <string name="youtube_sync_result">Added %1$d and removed %2$d in the app; added %3$d and removed %4$d on YouTube</string>
-    <string name="youtube_sync_skipped">Skipped %1$d removals: more than %2$d at once looks like a mistake, so they were undone</string>
-    <string name="youtube_sync_errors">%1$d changes failed and will be retried next sync</string>
-    <string name="youtube_backup_now">Back up YouTube subscriptions</string>
-    <string name="youtube_backup_now_summary">A backup is also saved automatically before every sync that changes YouTube</string>
-    <string name="youtube_backup_saved">Backup saved</string>
-    <string name="youtube_backup_failed">Couldn\'t save a backup</string>
-    <string name="youtube_restore_backup">Restore from latest backup</string>
-    <string name="youtube_restore_backup_summary">Re-subscribes to every channel in the backup from %1$s. Removes nothing.</string>
-    <string name="youtube_no_backups">No backups yet</string>
-    <string name="youtube_restored">Restored %1$d channels on YouTube</string>
-    <string name="youtube_restore_failed">Couldn\'t restore: no backup, or the sign-in needs renewing</string>
-    <string name="youtube_stop_syncing">Stop syncing</string>
-    <string name="youtube_stop_syncing_summary">Your subscriptions stay as they are. Remove the app\'s access at myaccount.google.com/connections.</string>
 </resources>

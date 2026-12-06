@@ -11,8 +11,8 @@ import androidx.preference.MultiSelectListPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import com.github.libretube.R
-import com.github.libretube.asmr.AsmrSettings
 import com.github.libretube.databinding.DialogTextPreferenceBinding
+import com.github.libretube.helpers.AsmrSettings
 import com.github.libretube.ui.extensions.onSystemInsets
 import com.github.libretube.ui.preferences.EditNumberPreference
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
