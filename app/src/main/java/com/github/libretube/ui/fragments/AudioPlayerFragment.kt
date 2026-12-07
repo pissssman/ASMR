@@ -1,6 +1,8 @@
 package com.github.libretube.ui.fragments
 
-import android.support.v4.media.MediaMetadataCompat
+import com.github.libretube.extensions.REAL_ARTIST
+import com.github.libretube.extensions.REAL_ARTWORK
+import com.github.libretube.extensions.REAL_TITLE
 import androidx.core.net.toUri
 import android.annotation.SuppressLint
 import android.graphics.Color
@@ -352,18 +354,18 @@ class AudioPlayerFragment : Fragment(R.layout.fragment_audio_player), AudioPlaye
         val binding = _binding ?: return
 
         // ASMR fork: show the real title and channel in the app, even when the joke title is on
-        val title = metadata.extras?.getString(MediaMetadataCompat.METADATA_KEY_TITLE) ?: metadata.title
+        val title = metadata.extras?.getString(REAL_TITLE) ?: metadata.title
         binding.title.text = title
         binding.miniPlayerTitle.text = title
 
         binding.uploader.text =
-            metadata.extras?.getString(MediaMetadataCompat.METADATA_KEY_ARTIST) ?: metadata.artist
+            metadata.extras?.getString(REAL_ARTIST) ?: metadata.artist
         binding.uploader.setOnClickListener {
             val uploaderId = metadata.composer?.toString() ?: return@setOnClickListener
             NavigationHelper.navigateChannel(requireContext(), uploaderId)
         }
 
-        (metadata.extras?.getString(MediaMetadataCompat.METADATA_KEY_ART_URI)?.toUri()
+        (metadata.extras?.getString(REAL_ARTWORK)?.toUri()
             ?: metadata.artworkUri)?.let { updateThumbnailAsync(it) }
 
         initializeSeekBar()
