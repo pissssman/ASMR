@@ -1,5 +1,6 @@
 package com.github.libretube.asmr
 
+import android.content.Context
 import android.text.format.DateUtils
 import android.widget.Toast
 import androidx.activity.result.IntentSenderRequest
@@ -132,13 +133,13 @@ class YouTubeAccountSection(private val fragment: Fragment) {
     private fun syncAndReport() {
         val context = fragment.context?.applicationContext ?: return
         toast(context.getString(R.string.youtube_syncing))
-        fragment.lifecycleScope.launch {
+        YouTubeSync.appScope.launch {
             val result = runCatching { YouTubeSync.sync(context) }
             result.onSuccess { sync ->
                 if (sync == null) {
                     toast(context.getString(R.string.youtube_sign_in_again))
                 } else {
-                    toast(describe(sync))
+                    toast(describe(context, sync))
                 }
             }.onFailure {
                 toast(context.getString(R.string.youtube_sync_failed, it.message))
@@ -147,8 +148,7 @@ class YouTubeAccountSection(private val fragment: Fragment) {
         }
     }
 
-    private fun describe(sync: YouTubeSync.SyncResult): String {
-        val context = status.context
+    private fun describe(context: Context, sync: YouTubeSync.SyncResult): String {
         val lines = mutableListOf(
             context.getString(
                 R.string.youtube_sync_result,
@@ -162,6 +162,9 @@ class YouTubeAccountSection(private val fragment: Fragment) {
                 YouTubeSync.MAX_REMOVALS_PER_SYNC
             )
         }
+        if (sync.quotaReached) {
+            lines += context.getString(R.string.youtube_sync_quota)
+        }
         if (sync.errors.isNotEmpty()) {
             lines += context.getString(R.string.youtube_sync_errors, sync.errors.size)
         }
@@ -170,7 +173,7 @@ class YouTubeAccountSection(private val fragment: Fragment) {
 
     private fun backup() {
         val context = fragment.context?.applicationContext ?: return
-        fragment.lifecycleScope.launch {
+        YouTubeSync.appScope.launch {
             val ok = runCatching { YouTubeSync.backupNow(context) }.getOrDefault(false)
             toast(context.getString(if (ok) R.string.youtube_backup_saved else R.string.youtube_backup_failed))
             updateUi()
@@ -179,7 +182,7 @@ class YouTubeAccountSection(private val fragment: Fragment) {
 
     private fun restoreBackup() {
         val context = fragment.context?.applicationContext ?: return
-        fragment.lifecycleScope.launch {
+        YouTubeSync.appScope.launch {
             val restored = runCatching { YouTubeSync.restoreLatestBackup(context) }.getOrNull()
             toast(
                 if (restored == null) {
@@ -193,7 +196,7 @@ class YouTubeAccountSection(private val fragment: Fragment) {
     }
 
     private fun toast(message: String) {
-        val context = fragment.context ?: return
+        val context = fragment.context?.applicationContext ?: return
         Toast.makeText(context, message, Toast.LENGTH_LONG).show()
     }
 }
