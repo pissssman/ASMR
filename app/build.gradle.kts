@@ -135,6 +135,9 @@ android {
 }
 
 dependencies {
+    /* ASMR fork: Google sign-in for YouTube subscription sync */
+    implementation("com.google.android.gms:play-services-auth:22.0.0")
+
     /* Android Core */
     implementation(libs.androidx.activity)
     implementation(libs.androidx.appcompat)
