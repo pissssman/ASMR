@@ -25,6 +25,7 @@
     <string name="youtube_sync_failed">Sync failed: %1$s</string>
     <string name="youtube_sync_result">Added %1$d and removed %2$d in the app; added %3$d and removed %4$d on YouTube</string>
     <string name="youtube_sync_skipped">Skipped %1$d removals: more than %2$d at once looks like a mistake, so they were undone</string>
+    <string name="youtube_sync_quota">YouTube\'s daily limit was reached. The rest will be added on the next sync, after midnight Pacific time.</string>
     <string name="youtube_sync_errors">%1$d changes failed and will be retried next sync</string>
     <string name="youtube_backup_now">Back up YouTube subscriptions</string>
     <string name="youtube_backup_now_summary">A backup is also saved automatically before every sync that changes YouTube</string>

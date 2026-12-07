@@ -55,6 +55,12 @@ object YouTubeSync {
 
     private val mutex = Mutex()
 
+    /**
+     * Runs syncs, backups and restores. Not tied to a screen, so leaving the settings page
+     * doesn't cancel a long first sync halfway.
+     */
+    val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+
     data class SyncResult(
         val addedInApp: Int = 0,
         val removedInApp: Int = 0,
@@ -62,6 +68,8 @@ object YouTubeSync {
         val removedOnYouTube: Int = 0,
         /** removals that were skipped by the safety limit */
         val skippedRemovals: Int = 0,
+        /** YouTube's daily limit was hit; the rest is done on the next sync */
+        val quotaReached: Boolean = false,
         val errors: List<String> = emptyList()
     )
 
@@ -111,7 +119,7 @@ object YouTubeSync {
         if (!isSignedIn) return
         if (System.currentTimeMillis() - lastSyncTime < AUTO_SYNC_INTERVAL_MILLIS) return
         val appContext = context.applicationContext
-        CoroutineScope(SupervisorJob() + Dispatchers.Main).launch {
+        appScope.launch {
             runCatching { sync(appContext) }
         }
     }
@@ -131,7 +139,12 @@ object YouTubeSync {
     suspend fun sync(context: Context): SyncResult? = mutex.withLock {
         if (!isSignedIn) return null
         val token = accessToken(context) ?: return null
-        withContext(Dispatchers.IO) { runSync(context, YouTubeAccountApi(token)) }
+        try {
+            withContext(Dispatchers.IO) { runSync(context, YouTubeAccountApi(token)) }
+        } catch (e: YouTubeAccountApi.ApiException) {
+            // daily limit already used up before anything could be read: try again tomorrow
+            if (e.isQuotaExceeded()) SyncResult(quotaReached = true) else throw e
+        }
     }
 
     private suspend fun runSync(context: Context, api: YouTubeAccountApi): SyncResult {
@@ -169,24 +182,39 @@ object YouTubeSync {
         }
 
         // YouTube side
-        var addedOnYouTube = 0
-        addToYouTube.forEach { channelId ->
+        // YouTube allows about 200 new subscriptions a day per app. Once that daily limit is
+        // hit, every further change fails too, so stop and leave the rest for the next sync.
+        var quotaReached = false
+        val addedIds = mutableSetOf<String>()
+        for (channelId in addToYouTube) {
             runCatching { api.subscribe(channelId) }
-                .onSuccess { addedOnYouTube++ }
-                .onFailure { errors += "Couldn't subscribe on YouTube to $channelId: ${it.message}" }
+                .onSuccess { addedIds += channelId }
+                .onFailure {
+                    if (it.isQuotaExceeded()) quotaReached = true
+                    else errors += "Couldn't subscribe on YouTube to $channelId: ${it.message}"
+                }
+            if (quotaReached) break
         }
-        var removedOnYouTube = 0
+        val removedIds = mutableSetOf<String>()
         val subscriptionIds = remote.associate { it.channelId to it.subscriptionId }
-        removeFromYouTube.forEach { channelId ->
-            val subscriptionId = subscriptionIds[channelId] ?: return@forEach
+        for (channelId in removeFromYouTube) {
+            if (quotaReached) break
+            val subscriptionId = subscriptionIds[channelId] ?: continue
             runCatching { api.unsubscribe(subscriptionId) }
-                .onSuccess { removedOnYouTube++ }
-                .onFailure { errors += "Couldn't unsubscribe on YouTube from $channelId: ${it.message}" }
+                .onSuccess { removedIds += channelId }
+                .onFailure {
+                    if (it.isQuotaExceeded()) quotaReached = true
+                    else errors += "Couldn't unsubscribe on YouTube from $channelId: ${it.message}"
+                }
         }
+        val addedOnYouTube = addedIds.size
+        val removedOnYouTube = removedIds.size
 
         // remember what both sides look like now; anything that failed stays out, so the
-        // next sync tries it again
-        val nowOnYouTube = api.listSubscriptions().map { it.channelId }.toSet()
+        // next sync tries it again. If YouTube can't be asked again (daily limit), work it out.
+        val nowOnYouTube = (if (quotaReached) null else runCatching { api.listSubscriptions() }.getOrNull())
+            ?.map { it.channelId }?.toSet()
+            ?: (remoteIds + addedIds - removedIds)
         val nowInApp = SubscriptionHelper.getSubscriptionChannelIds().toSet()
         // after skipped removals, those channels are only on one side, so the next sync adds
         // them back to the other side: a sudden mass removal is undone rather than spread
@@ -199,9 +227,13 @@ object YouTubeSync {
             addedOnYouTube = addedOnYouTube,
             removedOnYouTube = removedOnYouTube,
             skippedRemovals = skipped,
+            quotaReached = quotaReached,
             errors = errors
         )
     }
+
+    private fun Throwable.isQuotaExceeded() =
+        this is YouTubeAccountApi.ApiException && code == 403 && message.orEmpty().contains("quotaExceeded")
 
     // ---- backups ----
 
